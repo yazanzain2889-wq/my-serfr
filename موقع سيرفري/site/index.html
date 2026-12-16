@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLOOD TOOLS</title>
+<meta name="claude:search" content="Animated landing page for the BLOOD TOOLS Discord server, a community for Python tools and AI tools. Black and deep blood-red cinematic style with dripping blood, glowing embers, a cursor-reactive dot grid and a big join button. Bilingual Arabic and English with an owner card and an FAQ accordion.">
+<meta name="description" content="BLOOD TOOLS — سيرفر ديسكورد لأدوات البايثون والذكاء الاصطناعي.">
+<link rel="icon" href="img/icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070505;--bg2:#100808;--ink:#f3eaea;--mute:#b9a5a5;--red:#b3000f;--red2:#ff1f2d;--line:#2a1212}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.band{position:relative;z-index:1;padding-block:clamp(48px,8vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+
+/* nav */
+nav{position:fixed;inset-inline:0;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);background:linear-gradient(#070505ee,#07050500)}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:22px/1 Anton,sans-serif;letter-spacing:.02em;direction:ltr}
+nav .brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 0 18px #ff1f2d55}
+nav .links{display:flex;gap:18px;margin-inline-start:auto}
+nav .links a{text-decoration:none;color:var(--mute);font-size:15px}
+nav .links a:hover{color:var(--ink)}
+.lang{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-width:44px;height:44px;padding:0 14px;font:600 15px "Readex Pro",sans-serif;cursor:pointer}
+.lang:hover,.lang:focus-visible{border-color:var(--red2);outline:none}
+@media(max-width:640px){nav .links{display:none}nav .lang{margin-inline-start:auto}}
+
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);padding-top:120px}
+.hero h1{margin:0;font:clamp(64px,12vw,168px)/.88 Anton,sans-serif;letter-spacing:.01em;direction:ltr;text-align:start;color:var(--ink);text-shadow:0 0 40px #ff1f2d44}
+[dir=rtl] .hero h1{text-align:right}
+.hero h1 .ch{display:inline-block;will-change:transform}
+.hero h1 .red{color:var(--red2)}
+.hero p.sub{font-size:clamp(17px,1.6vw,21px);color:var(--mute);max-width:34ch;margin:22px 0 28px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-bottom:30px}
+.stat b{display:block;font:clamp(32px,4vw,46px)/1 Anton,sans-serif;direction:ltr;text-align:start}
+.stat span{color:var(--mute);font-size:14px;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#2bd46b;box-shadow:0 0 0 0 #2bd46b88;animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px #2bd46b00}100%{box-shadow:0 0 0 0 #2bd46b00}}
+.note{font-size:13px;color:#8a7676;margin-top:14px}
+
+.join{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 34px;border-radius:999px;background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;text-decoration:none;font:700 18px "Readex Pro",sans-serif;box-shadow:0 10px 40px #ff1f2d55,inset 0 1px 0 #ffffff40;border:0;cursor:pointer;will-change:transform}
+.join:hover{box-shadow:0 14px 60px #ff1f2d88,inset 0 1px 0 #ffffff40}
+.join:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.join svg{width:24px;height:24px}
+
+.stage{position:relative;perspective:1000px}
+.card3d{position:relative;border-radius:26px;overflow:hidden;transform-style:preserve-3d;box-shadow:0 30px 90px #000,0 0 0 1px #ff1f2d33,0 0 80px #b3000f44;will-change:transform}
+.card3d img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.card3d::after{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,30%),#ffffff1c,transparent 40%);pointer-events:none}
+.badge{position:absolute;inset-inline-end:-14px;bottom:-22px;display:flex;align-items:center;gap:12px;background:#120909;border:1px solid var(--line);border-radius:18px;padding:10px 16px 10px 10px;box-shadow:0 18px 50px #000}
+[dir=rtl] .badge{padding:10px 10px 10px 16px}
+.badge img{width:48px;height:48px;border-radius:12px}
+.badge b{display:block;font-size:15px}
+.badge span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:110px;min-height:auto}.stage{order:-1;max-width:560px}.badge{inset-inline-end:10px}}
+
+/* marquee */
+.marq{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--line);background:var(--red);transform:rotate(-2deg);margin-block:40px;direction:ltr}
+.marq .row{display:flex;width:max-content;animation:mq 28s linear infinite}
+.marq span{font:clamp(28px,4vw,48px)/1.4 Anton,sans-serif;padding-inline:24px;color:#0a0303;white-space:nowrap}
+.marq span:nth-child(even){color:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* section heads */
+h2{font:700 clamp(32px,4.4vw,52px)/1.1 "Readex Pro",sans-serif;margin:0 0 14px}
+.lead{color:var(--mute);margin:0 0 40px;max-width:60ch}
+
+/* owner */
+.owner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;background:linear-gradient(135deg,#160909,#0b0606);border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4vw,56px);overflow:hidden;position:relative}
+.owner::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(#b3000f55,transparent 70%);inset-inline-start:-140px;top:-140px}
+.ava{position:relative;width:clamp(150px,20vw,230px);aspect-ratio:1}
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;position:relative;z-index:1;border:4px solid #0b0606}
+.ava .ring{position:absolute;inset:-10px;border-radius:50%;background:conic-gradient(var(--red2),transparent 30%,var(--red) 60%,transparent 80%,var(--red2));animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.owner h3{font:clamp(40px,6vw,72px)/1 Anton,sans-serif;margin:6px 0 8px;direction:ltr;text-align:start}
+[dir=rtl] .owner h3{text-align:right}
+.owner .role{color:var(--red2);font-weight:600;font-size:18px}
+.owner p{color:var(--mute);max-width:50ch;margin:14px 0 0}
+@media(max-width:640px){.owner{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.owner h3,[dir=rtl] .owner h3{text-align:center}}
+
+/* branches */
+.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.bcard{display:flex;align-items:center;gap:18px;padding:22px;border-radius:24px;background:linear-gradient(135deg,#160909,#0b0606);border:1px solid var(--line);text-decoration:none;transition:border-color .3s,transform .3s,box-shadow .3s}
+.bcard:hover,.bcard:focus-visible{border-color:#ff1f2d88;transform:translateY(-4px);box-shadow:0 20px 50px #b3000f33;outline:none}
+.bic{flex:none;width:64px;height:64px;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:#1d0b0b}
+.bic img{width:100%;height:100%;object-fit:cover}
+.bic.tg{background:linear-gradient(160deg,#ff1f2d,#6a0008);color:#fff}.bic.tg svg{width:32px;height:32px}
+.bt{display:grid;gap:2px}.bt b{font-size:19px}.bt small{color:var(--mute);font-size:14px}.bt em{font-style:normal;color:#8a7676;font-size:13px;direction:ltr;text-align:start}
+.go{margin-inline-start:auto;flex:none;padding:10px 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:14px}
+
+/* faq */
+.faq{display:grid;gap:14px}
+.q{border:1px solid var(--line);border-radius:20px;background:#0e0707;overflow:hidden;transition:border-color .3s}
+.q.open{border-color:#ff1f2d77;box-shadow:0 0 40px #b3000f22}
+.q button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:16px;padding:22px 24px;cursor:pointer;font:600 clamp(17px,1.6vw,20px)/1.4 "Readex Pro",sans-serif;min-height:44px}
+.q button:focus-visible{outline:2px solid var(--red2);outline-offset:-2px;border-radius:20px}
+.q .ic{margin-inline-start:auto;flex:none;width:34px;height:34px;border-radius:50%;background:#1d0b0b;display:grid;place-items:center;transition:transform .4s,background .3s}
+.q.open .ic{transform:rotate(45deg);background:var(--red)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{margin:0;padding:0 24px 24px;color:var(--mute);max-width:70ch}
+
+/* cta */
+.cta{text-align:center;border-radius:36px;padding:clamp(40px,7vw,96px) 20px;background:radial-gradient(ellipse at 50% 120%,#b3000f88,transparent 60%),#0e0606;border:1px solid var(--line);position:relative;overflow:hidden}
+.cta h2{font:clamp(44px,8vw,110px)/.95 Anton,sans-serif;margin:0 0 18px;direction:ltr}
+.cta p{color:var(--mute);margin:0 0 30px}
+footer{position:relative;z-index:1;text-align:center;color:#7d6868;font-size:14px;padding:30px 16px 40px}
+
+#blood{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+.hero h1{cursor:crosshair;touch-action:pan-y}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--red2);border-radius:50%;pointer-events:none;z-index:40;transition:width .2s,height .2s,margin .2s,background .2s;display:none}
+.cursor.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:#ff1f2d22}
+@media(hover:hover) and (pointer:fine){.cursor{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cursor{display:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="blood" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"></div>
+
+<nav>
+  <a class="brand" href="#top"><img src="img/icon.webp" alt="">BLOOD TOOLS</a>
+  <div class="links"><a href="#owner" data-t="navOwner">المالك</a><a href="#branches" data-t="navBr">فروعنا</a><a href="#faq" data-t="navFaq">الأسئلة</a></div>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+</nav>
+
+<header class="band" id="top" style="padding-top:0">
+  <div class="wrap hero">
+    <div>
+      <h1 id="title" aria-label="BLOOD TOOLS"><span class="red">BLOOD</span><br>TOOLS</h1>
+      <p class="sub" data-t="sub">سيرفر عربي لأدوات البايثون وأدوات الذكاء الاصطناعي. ادخل، جرّب، وتعلّم مع مجتمع حي.</p>
+      <div class="stats">
+        <div class="stat"><b id="members">2,122</b><span data-t="members">عضو</span></div>
+        <div class="stat"><b id="online">348</b><span><i class="dot"></i><em style="font-style:normal" data-t="online">أونلاين الحين</em></span></div>
+      </div>
+      <a class="join mag" href="https://discord.gg/blood1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.2 18.2a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.1 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.6-5.2-.9-9.8-3.6-13.8ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+        <span data-t="join">ادخل السيرفر</span>
+      </a>
+      <div class="note" id="note" data-t="note">الأرقام تقريبية وتتحدّث لحالها.</div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="card3d" id="card"><img src="img/banner.webp" alt="بانر سيرفر BLOOD TOOLS" width="960" height="539"></div>
+      <div class="badge"><img src="img/icon.webp" alt=""><div><b>discord.gg/blood1</b><span data-t="boost">بوست مستوى 3</span></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="row" id="mq"></div></div>
+
+<section class="band" id="owner">
+  <div class="wrap">
+    <div class="owner reveal">
+      <div class="ava"><div class="ring"></div><img src="img/owner.webp" alt="صورة المالك"></div>
+      <div>
+        <div class="role" data-t="role">مؤسس BLOOD TOOLS</div>
+        <h3>GAMDY</h3>
+        <p data-t="ownerBio">سويت السيرفر عشان أفيد الناس، ونساعد بعض، ونلقى ناس نفس جوّنا.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="branches">
+  <div class="wrap">
+    <h2 class="reveal" data-t="brTitle">فروعنا</h2>
+    <p class="lead reveal" data-t="brLead">تابعنا في كل مكان.</p>
+    <div class="br">
+      <a class="bcard reveal" href="https://t.me/pythontols3" target="_blank" rel="noopener">
+        <span class="bic tg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3Z"/></svg></span>
+        <span class="bt"><b data-t="tgName">قناة التيليجرام</b><small data-t="tgDesc">أدوات البايثون أول بأول</small><em>t.me/pythontols3</em></span>
+        <span class="go" data-t="open">افتح</span>
+      </a>
+      <a class="bcard reveal" href="https://discord.gg/d5mExd5KU" target="_blank" rel="noopener">
+        <span class="bic"><img src="img/hub.webp" alt=""></span>
+        <span class="bt"><b>GAMDY HUB</b><small data-t="hubDesc">السيرفر الثاني</small><em>discord.gg/d5mExd5KU</em></span>
+        <span class="go" data-t="open">افتح</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2 class="reveal" data-t="faqTitle">الأسئلة الشائعة</h2>
+    <p class="lead reveal" data-t="faqLead">أكثر شي ينسأل قبل ما الناس تدخل.</p>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cta reveal">
+    <h2>JOIN THE BLOOD</h2>
+    <p data-t="ctaText">مكانك محجوز. ادخل الحين.</p>
+    <a class="join mag" href="https://discord.gg/blood1" target="_blank" rel="noopener"><span data-t="join">ادخل السيرفر</span></a>
+  </div>
+</section>
+
+<footer><span data-t="foot">© BLOOD TOOLS · سيرفر ديسكورد</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* =========================================================
+   ✏️ عدّل النصوص هنا — EDIT TEXT HERE
+   كل نص في الموقع موجود بالعربي (ar) والإنجليزي (en)
+   ========================================================= */
+const INVITE = "blood1";
+const TEXT = {
+  ar: {
+    navOwner:"المالك", navBr:"فروعنا", navFaq:"الأسئلة",
+    sub:"سيرفر عربي لأدوات البايثون وأدوات الذكاء الاصطناعي. ادخل، جرّب، وتعلّم مع مجتمع حي.",
+    members:"عضو", online:"أونلاين الحين", join:"ادخل السيرفر",
+    note:"الأرقام تقريبية وتتحدّث لحالها.", boost:"بوست مستوى 3",
+    role:"مؤسس BLOOD TOOLS",
+    ownerBio:"سويت السيرفر عشان أفيد الناس، ونساعد بعض، ونلقى ناس نفس جوّنا.",
+    brTitle:"فروعنا", brLead:"تابعنا في كل مكان.", tgName:"قناة التيليجرام", tgDesc:"أدوات البايثون أول بأول", hubDesc:"السيرفر الثاني", open:"افتح",
+    faqTitle:"الأسئلة الشائعة", faqLead:"أكثر شي ينسأل قبل ما الناس تدخل.",
+    ctaText:"مكانك محجوز. ادخل الحين.", foot:"© BLOOD TOOLS · سيرفر ديسكورد",
+    marquee:["PYTHON","BLOOD TOOLS","AI","SCRIPTS","COMMUNITY"],
+    faq:[
+      ["وش اللي يميزنا؟","أدوات بايثون جاهزة مع طريقة تشغيلها، وأدوات ذكاء اصطناعي، ومجتمع عربي نشط يرد عليك إذا علقت."],
+      ["هل الأدوات مضمونة؟","كل أداة نجرّبها قبل ما ننشرها. وإذا واجهتك مشكلة افتح تكت ونساعدك."],
+      ["الأدوات مجانية ولا مدفوعة؟","فيه أدوات مجانية لكل الأعضاء، وفيه أدوات مدفوعة. التفاصيل والأسعار داخل السيرفر."],
+      ["كيف أطلب أداة أو أبلّغ عن مشكلة؟","افتح تكت داخل السيرفر أو تواصل مع الإدارة، ونرد عليك."],
+      ["وش أحتاج عشان أشغّل أدوات البايثون؟","جهاز فيه Python 3، وكل أداة معها خطوات التشغيل."]
+    ]
+  },
+  en: {
+    navOwner:"Owner", navBr:"Branches", navFaq:"FAQ",
+    sub:"An Arabic community for Python tools and AI tools. Join, try things out and learn with a live community.",
+    members:"members", online:"online now", join:"Join the server",
+    note:"Approximate numbers, updated automatically.", boost:"Boost level 3",
+    role:"Founder of BLOOD TOOLS",
+    ownerBio:"I started this server to help people, help each other, and find people on the same vibe.",
+    brTitle:"Our branches", brLead:"Find us everywhere.", tgName:"Telegram channel", tgDesc:"Python tools as they drop", hubDesc:"Our second server", open:"Open",
+    faqTitle:"FAQ", faqLead:"What people ask most before they join.",
+    ctaText:"Your spot is waiting. Join now.", foot:"© BLOOD TOOLS · Discord server",
+    marquee:["PYTHON","BLOOD TOOLS","AI","SCRIPTS","COMMUNITY"],
+    faq:[
+      ["What makes us different?","Ready-made Python tools with run instructions, AI tools, and an active Arabic community that helps when you get stuck."],
+      ["Are the tools guaranteed?","We test every tool before posting it. If something goes wrong, open a ticket and we'll help."],
+      ["Are the tools free or paid?","Some tools are free for every member and some are paid. Details and prices are inside the server."],
+      ["How do I request a tool or report a problem?","Open a ticket in the server or contact the staff and we'll get back to you."],
+      ["What do I need to run the Python tools?","A computer with Python 3. Every tool comes with its own run steps."]
+    ]
+  }
+};
+/* ========================================================= */
+
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+const small = innerWidth < 760;
+const G = window.gsap;
+let lang = "ar";
+try { lang = localStorage.getItem("bt-lang") || "ar"; } catch (e) {}
+
+/* ---------- language ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderFaq(t){
+  $("#faqList").innerHTML = t.faq.map(([q,a],i)=>`<div class="q${i===0?" open":""}"><button type="button" id="q${i}" aria-expanded="${i===0}"><span>${esc(q)}</span><span class="ic" aria-hidden="true">+</span></button><div class="a"><div><p>${esc(a)}</p></div></div></div>`).join("");
+}
+function renderMarquee(t){
+  const items = [...t.marquee, ...t.marquee, ...t.marquee, ...t.marquee];
+  $("#mq").innerHTML = items.map(w=>`<span>${esc(w)} ✦</span>`).join("");
+}
+function setLang(l){
+  lang = l; const t = TEXT[l];
+  document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  $$("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+  $("#lang").textContent = l === "ar" ? "EN" : "ع";
+  renderFaq(t); renderMarquee(t);
+  try { localStorage.setItem("bt-lang", l); } catch (e) {}
+  if (G && window.ScrollTrigger) ScrollTrigger.refresh();
+}
+$("#lang").addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"));
+$("#faqList").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const q = b.parentElement, open = !q.classList.contains("open");
+  $$(".q").forEach(x => { x.classList.remove("open"); x.querySelector("button").setAttribute("aria-expanded","false"); });
+  if (open) { q.classList.add("open"); b.setAttribute("aria-expanded","true"); }
+});
+setLang(lang);
+
+/* ---------- live member count (works on the real hosted site) ---------- */
+const fmt = n => n.toLocaleString("en-US");
+function countTo(el, n){
+  if (!G || reduce) { el.textContent = fmt(n); return; }
+  const o = { v: 0 };
+  G.to(o, { v: n, duration: 2.2, ease: "power3.out", onUpdate: () => el.textContent = fmt(Math.round(o.v)) });
+}
+let mem = 2122, onl = 348;
+countTo($("#members"), mem); countTo($("#online"), onl);
+fetch(`https://discord.com/api/v10/invites/${INVITE}?with_counts=true`)
+  .then(r => r.ok ? r.json() : null)
+  .then(d => { if (d && d.approximate_member_count) {
+    countTo($("#members"), d.approximate_member_count);
+    countTo($("#online"), d.approximate_presence_count);
+  }}).catch(() => {});
+
+/* ---------- hero title: split + slam in ---------- */
+if (G && !reduce) {
+  const h1 = $("#title");
+  const wrapChars = node => { const t = node.textContent; node.innerHTML = [...t].map(c => `<span class="ch">${esc(c)}</span>`).join(""); };
+  const red = h1.querySelector(".red"); wrapChars(red);
+  const tail = h1.lastChild; const s = document.createElement("span"); s.textContent = tail.textContent; tail.replaceWith(s); wrapChars(s);
+  const tl = G.timeline({ defaults: { ease: "expo.out" } });
+  tl.from(".ch", { yPercent: 120, rotateX: -90, opacity: 0, duration: 1.2, stagger: .05 })
+    .from(".hero .sub, .stats, .hero .join, .note", { y: 30, opacity: 0, duration: 1, stagger: .1 }, "-=.8")
+    .from("#card", { rotateY: -25, rotateX: 12, scale: .85, opacity: 0, duration: 1.6 }, 0.2)
+    .from(".badge", { y: 40, opacity: 0, duration: 1 }, "-=1");
+  // glitch flicker loop on BLOOD
+  G.delayedCall(3, function loop(){
+    G.timeline().to(".red .ch", { x: () => G.utils.random(-6, 6), skewX: () => G.utils.random(-20, 20), color: "#fff", duration: .05, stagger: { each: .015, from: "random" } })
+      .to(".red .ch", { x: 0, skewX: 0, color: "#ff1f2d", duration: .2 });
+    G.delayedCall(G.utils.random(3, 6), loop);
+  });
+}
+
+/* ---------- 3D tilt card ---------- */
+if (fine && !reduce) {
+  const card = $("#card"), stage = $("#stage");
+  stage.addEventListener("pointermove", e => {
+    const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.style.setProperty("--mx", x * 100 + "%"); card.style.setProperty("--my", y * 100 + "%");
+    if (G) G.to(card, { rotateY: (x - .5) * 18, rotateX: (.5 - y) * 14, duration: .6, ease: "power3.out" });
+  });
+  stage.addEventListener("pointerleave", () => G && G.to(card, { rotateY: 0, rotateX: 0, duration: 1, ease: "elastic.out(1,.5)" }));
+}
+
+/* ---------- scroll animations ---------- */
+if (G && window.ScrollTrigger && !reduce) {
+  G.registerPlugin(ScrollTrigger);
+  $$(".reveal").forEach(el => G.from(el, { y: 70, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
+  G.from(".ava", { scale: .4, rotate: -30, duration: 1.4, ease: "back.out(1.6)", scrollTrigger: { trigger: ".owner", start: "top 80%", once: true } });
+  ScrollTrigger.batch(".q", { start: "top 92%", once: true, onEnter: b => G.from(b, { x: lang === "ar" ? 80 : -80, opacity: 0, duration: .9, stagger: .1, ease: "power3.out" }) });
+  G.to("#card", { yPercent: -12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  G.to(".hero h1", { yPercent: 25, opacity: .2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  G.to(".marq", { rotate: 2, ease: "none", scrollTrigger: { trigger: ".marq", start: "top bottom", end: "bottom top", scrub: true } });
+}
+
+/* ---------- magnetic buttons + cursor ---------- */
+const cur = $(".cursor");
+if (fine && !reduce) {
+  addEventListener("pointermove", e => { cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; });
+  $$("a,button").forEach(el => { el.addEventListener("pointerenter", () => cur.classList.add("big")); el.addEventListener("pointerleave", () => cur.classList.remove("big")); });
+  $$(".mag").forEach(b => {
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); G && G.to(b, { x: (e.clientX - r.left - r.width / 2) * .3, y: (e.clientY - r.top - r.height / 2) * .4, duration: .4, ease: "power3.out" }); });
+    b.addEventListener("pointerleave", () => G && G.to(b, { x: 0, y: 0, duration: .8, ease: "elastic.out(1,.4)" }));
+  });
+}
+
+/* ---------- background: magnet dot grid + embers ---------- */
+const fx = $("#fx"), cx = fx.getContext("2d");
+let W, H, dpr, dots = [], embers = [], mx = -999, my = -999;
+function size(){
+  dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  fx.width = W * dpr; fx.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const gap = small ? 44 : 34; dots = [];
+  for (let y = gap / 2; y < H; y += gap) for (let x = gap / 2; x < W; x += gap) dots.push({ x, y });
+}
+const resizeObs = new ResizeObserver(size); resizeObs.observe(document.documentElement);
+size();
+addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+const EMB = small ? 26 : 60;
+for (let i = 0; i < EMB; i++) embers.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2 + .5, v: Math.random() * .6 + .2, d: Math.random() * 6.28 });
+function frame(){
+  cx.clearRect(0, 0, W, H);
+  for (const d of dots) {
+    let x = d.x, y = d.y, a = .13, r = 1.1;
+    if (fine) { const dx = mx - x, dy = my - y, dist = Math.hypot(dx, dy);
+      if (dist < 160) { const f = 1 - dist / 160; x += dx * f * .35; y += dy * f * .35; a = .13 + f * .75; r = 1.1 + f * 2; } }
+    cx.fillStyle = `rgba(255,31,45,${a})`; cx.beginPath(); cx.arc(x, y, r, 0, 6.28); cx.fill();
+  }
+  for (const e of embers) {
+    e.y -= e.v; e.d += .02; e.x += Math.sin(e.d) * .3;
+    if (e.y < -10) { e.y = H + 10; e.x = Math.random() * W; }
+    cx.fillStyle = `rgba(255,${60 + e.r * 30 | 0},40,${.25 + e.r * .2})`; cx.beginPath(); cx.arc(e.x, e.y, e.r, 0, 6.28); cx.fill();
+  }
+  if (!reduce) requestAnimationFrame(frame);
+}
+frame();
+
+/* ---------- REAL BLOOD: drips at the top, a title that bleeds when touched, splash on join ---------- */
+const bl = $("#blood"), b = bl.getContext("2d");
+let BW, BH, bdpr, T = 0; const drops = [], stains = [], drips = [];
+function newDrip(x, init){ const w = 5 + Math.random() * 9; return { x, w, len: init ? Math.random() * 40 : 2, max: 25 + Math.random() * (small ? 45 : 75), sp: .05 + Math.random() * .22, t: Math.random() * 6 }; }
+function bsize(){
+  bdpr = Math.min(devicePixelRatio || 1, 2); BW = innerWidth; BH = innerHeight;
+  bl.width = BW * bdpr; bl.height = BH * bdpr; b.setTransform(bdpr, 0, 0, bdpr, 0, 0);
+  drips.length = 0; const n = Math.max(6, Math.round(BW / (small ? 55 : 70)));
+  for (let i = 0; i < n; i++) drips.push(newDrip((i + .5) * BW / n + (Math.random() - .5) * 30, true));
+}
+const bloodObs = new ResizeObserver(bsize); bloodObs.observe(document.documentElement);
+bsize();
+function drop(x, y, vx, vy, r){ drops.push({ x, y, vx, vy, r, floor: Math.min(BH - 4, y + 160 + Math.random() * 380), trail: [] }); }
+function wave(x, o){ return o + Math.sin(x * .015 + T * .6) * 3 + Math.sin(x * .05) * 2; }
+function pool(){
+  const g = b.createLinearGradient(0, 0, 0, 18); g.addColorStop(0, "#2a0002"); g.addColorStop(1, "#9a000e");
+  b.fillStyle = g; b.beginPath(); b.moveTo(0, 0);
+  for (let x = 0; x <= BW + 20; x += 20) b.lineTo(x, wave(x, 9));
+  b.lineTo(BW, 0); b.closePath(); b.fill();
+  b.strokeStyle = "rgba(255,190,190,.18)"; b.lineWidth = 1.2; b.beginPath();
+  for (let x = 0; x <= BW + 20; x += 20) b.lineTo(x, wave(x, 6));
+  b.stroke();
+}
+function column(d){
+  const L = d.len, w = d.w, bulb = w * (.55 + Math.min(L / d.max, 1) * .35);
+  const g = b.createLinearGradient(d.x - w, 0, d.x + w, 0);
+  g.addColorStop(0, "#3a0004"); g.addColorStop(.35, "#c3000f"); g.addColorStop(.55, "#e0101e"); g.addColorStop(1, "#3a0004");
+  b.fillStyle = g; b.beginPath();
+  b.moveTo(d.x - w * .9, 6); b.bezierCurveTo(d.x - w * .35, 14, d.x - w * .38, L - bulb, d.x - bulb, L);
+  b.arc(d.x, L, bulb, Math.PI, 0, true);
+  b.bezierCurveTo(d.x + w * .38, L - bulb, d.x + w * .35, 14, d.x + w * .9, 6); b.closePath(); b.fill();
+  b.fillStyle = "rgba(255,220,220,.55)"; b.beginPath(); b.ellipse(d.x - bulb * .35, L - bulb * .15, bulb * .18, bulb * .3, -.4, 0, 6.28); b.fill();
+  b.strokeStyle = "rgba(255,200,200,.22)"; b.lineWidth = 1; b.beginPath(); b.moveTo(d.x - w * .2, 10); b.lineTo(d.x - w * .22, L - bulb); b.stroke();
+}
+function bead(x, y, r, vy){
+  const s = 1 + Math.min(Math.max(vy, 0) / 9, 1.6);
+  b.save(); b.translate(x, y); b.scale(1 / Math.sqrt(s), s);
+  const g = b.createRadialGradient(-r * .3, -r * .3, r * .1, 0, 0, r);
+  g.addColorStop(0, "#ff4b4b"); g.addColorStop(.45, "#c00010"); g.addColorStop(1, "#430004");
+  b.fillStyle = g; b.beginPath(); b.moveTo(0, -r * 1.7); b.bezierCurveTo(r * .9, -r * .5, r, 0, r, r * .25);
+  b.arc(0, r * .25, r, 0, Math.PI); b.bezierCurveTo(-r, 0, -r * .9, -r * .5, 0, -r * 1.7); b.fill();
+  b.fillStyle = "rgba(255,235,235,.75)"; b.beginPath(); b.ellipse(-r * .38, -r * .1, r * .16, r * .3, -.3, 0, 6.28); b.fill();
+  b.restore();
+}
+function splat(x, y, r){
+  stains.push({ x, y, r: r * (2.2 + Math.random()), life: 1, blobs: Array.from({ length: 7 }, () => [(Math.random() - .5) * r * 5, (Math.random() - .5) * r * 1.4, r * (.3 + Math.random() * .7)]) });
+  for (let i = 0; i < 5; i++) { const a = Math.PI + Math.random() * Math.PI; drops.push({ x, y: y - 2, vx: Math.cos(a) * 2.5, vy: Math.sin(a) * 3, r: r * .3, floor: y, trail: [], mini: 1 }); }
+}
+function bframe(){
+  T += 1 / 60; b.clearRect(0, 0, BW, BH);
+  for (let i = stains.length - 1; i >= 0; i--) { const s = stains[i]; s.life -= .004; if (s.life <= 0) { stains.splice(i, 1); continue; }
+    b.globalAlpha = Math.min(s.life * 1.5, .9); b.fillStyle = "#6e0009";
+    b.beginPath(); b.ellipse(s.x, s.y, s.r, s.r * .32, 0, 0, 6.28); b.fill();
+    for (const [dx, dy, rr] of s.blobs) { b.beginPath(); b.ellipse(s.x + dx, s.y + dy, rr, rr * .45, 0, 0, 6.28); b.fill(); }
+    b.fillStyle = "rgba(255,120,120,.25)"; b.beginPath(); b.ellipse(s.x - s.r * .3, s.y - s.r * .08, s.r * .35, s.r * .07, 0, 0, 6.28); b.fill(); }
+  b.globalAlpha = 1;
+  for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i];
+    d.vy += .32; d.vx *= .985; d.x += d.vx; d.y += d.vy;
+    if (!d.mini) { d.trail.push([d.x, d.y]); if (d.trail.length > 14) d.trail.shift(); }
+    if (d.y >= d.floor && d.vy > 0) { if (!d.mini) splat(d.x, d.floor, d.r); drops.splice(i, 1); continue; }
+    if (d.trail.length > 2) { b.strokeStyle = "rgba(120,0,10,.55)"; b.lineCap = "round"; b.lineWidth = d.r * .8; b.beginPath(); b.moveTo(d.trail[0][0], d.trail[0][1]); for (const [x, y] of d.trail) b.lineTo(x, y); b.stroke(); }
+    bead(d.x, d.y, d.r, d.vy); }
+  for (const d of drips) { d.len += d.sp * (1 + Math.sin(T * 2 + d.t) * .5);
+    if (d.len >= d.max) { drop(d.x, d.len, 0, 1, d.w * .62); Object.assign(d, newDrip(d.x + (Math.random() - .5) * 20, false), { len: d.max * .35 }); }
+    column(d); }
+  pool();
+  if (!reduce) requestAnimationFrame(bframe);
+}
+bframe();
+
+const title = $("#title"); let lastBleed = 0;
+function bleed(x, y, n, f){ if (reduce) return; for (let i = 0; i < n; i++) drop(x + (Math.random() - .5) * 18, y + (Math.random() - .5) * 10, (Math.random() - .5) * f, Math.random() * 2 - (f > 3 ? 4 : 0), 3 + Math.random() * 5); }
+title.addEventListener("pointermove", e => { const now = performance.now(); if (now - lastBleed > 45) { lastBleed = now; bleed(e.clientX, e.clientY, 1, 1.5); } });
+title.addEventListener("pointerdown", e => bleed(e.clientX, e.clientY, 12, 6));
+
+$$(".join").forEach(btn => btn.addEventListener("click", () => {
+  if (reduce) return;
+  const r = btn.getBoundingClientRect(); bleed(r.left + r.width / 2, r.top + r.height / 2, 26, 14);
+  if (G) G.fromTo(btn, { scale: .9 }, { scale: 1, duration: .6, ease: "elastic.out(1,.3)" });
+}));
+}
+</script>
+</body>
+</html>
